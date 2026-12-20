@@ -1,0 +1,37 @@
+{
+  "name": "melbsync",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "melbsync-db",
+      "database_id": "REPLACE_WITH_D1_DATABASE_ID"
+    }
+  ],
+  "vars": {
+    "ALLOW_UNVERIFIED_TEST_ACCOUNTS": "false",
+    "PUBLIC_ACCESS_ENABLED": "true",
+    "MAIL_FROM": "MelbSync <noreply@melbsync.com>",
+    "PUBLIC_ORIGIN": "https://melbsync.com",
+    "UNIMELB_ONLY": "true"
+  },
+  "triggers": {
+    "crons": [
+      "*/30 * * * *"
+    ]
+  },
+  "r2_buckets": [
+    {
+      "binding": "RESOURCE_BUCKET",
+      "bucket_name": "melbsync-resources"
+    },
+    {
+      "binding": "BACKUP_BUCKET",
+      "bucket_name": "melbsync-backups"
+    }
+  ]
+}
